@@ -18,22 +18,28 @@
     ...
   }: let
     user = "amos";
+    mkHost = hostname:
+      nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        specialArgs = {inherit inputs self user hostname;};
+        modules = [
+          ./system/configuration.nix
+          ./hosts/${hostname}
+          home-manager.nixosModules.home-manager
+          {
+            home-manager.useGlobalPkgs = true;
+            home-manager.useUserPackages = true;
+            home-manager.users.amos = import ./home-manager/home.nix;
+            home-manager.extraSpecialArgs = {
+              inherit inputs self user jail-nix hostname;
+            };
+          }
+        ];
+      };
   in {
-    nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
-      system = "x86_64-linux";
-      specialArgs = {inherit inputs self user;};
-      modules = [
-        ./system/configuration.nix
-        home-manager.nixosModules.home-manager
-        {
-          home-manager.useGlobalPkgs = true;
-          home-manager.useUserPackages = true;
-          home-manager.users.amos = import ./home-manager/home.nix;
-          home-manager.extraSpecialArgs = {
-            inherit inputs self user jail-nix;
-          };
-        }
-      ];
+    nixosConfigurations = {
+      nixos = mkHost "nixos";
+      mini = mkHost "mini";
     };
   };
 }

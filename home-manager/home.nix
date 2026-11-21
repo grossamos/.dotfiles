@@ -59,6 +59,7 @@ in
     pkgs.syncthing
     pkgs.keepassxc
     pkgs.coder
+    pkgs.libreoffice
     jailedPi
     jailedClaude
 
