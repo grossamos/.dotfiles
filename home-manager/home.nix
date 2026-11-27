@@ -26,6 +26,7 @@ let
     (readwrite (noescape "~/.pi/"))
     (readwrite (noescape "~/.claude/"))
     (readwrite (noescape "~/.claude.json"))
+    (readonly (noescape "~/.config/nix/nix.conf"))
     (add-pkg-deps agentPkgs)
   ];
 
