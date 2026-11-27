@@ -1,4 +1,4 @@
-{ pkgs, config, jail-nix, ... }:
+{ pkgs, config, jail-nix, hostname, ... }:
 
 let
   jail = jail-nix.lib.init pkgs;
@@ -99,6 +99,7 @@ in
   ];
 
   home.file = {
+    ".config/nix/nix.conf".source = ../dotfiles/nix/nix.conf;
     ".config/nvim/init.lua".source = ../dotfiles/nvim/init.lua;
     ".config/ranger/rc.conf".source = ../dotfiles/ranger/rc.conf;
     ".tmux.conf".source = ../dotfiles/tmux/.tmux.conf;
@@ -109,7 +110,8 @@ in
       hash = "sha256-CeI9Wq6tHqV68woE11lIY4cLoNY8XWyXyMHTDmFKJKI="; 
     };
     ".config/hypr/hyprland.lua".source = ../dotfiles/hypr/hyprland.lua;
-    ".config/hypr/background.png".source = ../images/background.png;
+    ".config/hypr/background.png".source =
+      if hostname == "mini" then ../images/background-pc.png else ../images/background.png;
     ".config/hypr/hyprpaper.conf".source = ../dotfiles/hypr/hyprpaper.conf;
     ".config/hypr/hyprlock.conf".source = ../dotfiles/hypr/hyprlock.conf;
     ".config/hypr/hypridle.conf".source = ../dotfiles/hypr/hypridle.conf;
