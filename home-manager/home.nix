@@ -60,6 +60,7 @@ in
     pkgs.keepassxc
     pkgs.coder
     pkgs.libreoffice
+    pkgs.unsloth-desktop
     jailedPi
     jailedClaude
 
