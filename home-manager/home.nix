@@ -18,7 +18,18 @@ let
     pkgs.gawk
   ];
 
+  # jail.nix hardcodes `--tmpfs /tmp --tmpfs ~`, which lives in RAM. Stack a bind of a fresh
+  # on-disk scratch dir (made by `limited`, deleted on exit) over both. Must come first so later
+  # binds into ~ land inside it.
+  diskScratch = with jail.combinators; unsafe-add-raw-args
+    "--bind \"\$JAIL_SCRATCH/tmp\" /tmp --bind \"\$JAIL_SCRATCH/home\" ~";
+
+  # Whole host nix store, read-only (instead of just each package's closure).
+  nixStore = with jail.combinators; ro-bind "/nix/store" "/nix/store";
+
   agentPermissions = with jail.combinators; [
+    diskScratch
+    nixStore
     time-zone
     no-new-session
     mount-cwd
@@ -31,20 +42,47 @@ let
   ];
 
   desktopPermissions = with jail.combinators; [
+    diskScratch
+    nixStore
     time-zone
     network
     gui
     gpu
     (readwrite (noescape "~/.config/Claude/"))
     (readwrite (noescape "~/.cache/Claude/"))
+    (rw-bind (noescape "~/.claude-desktop/") (noescape "~/files/"))
   ];
 
-  jailedPi = jail "pi" pkgs.pi-coding-agent agentPermissions;
-  jailedClaude = jail "claude" pkgs.claude-code agentPermissions;
+  # Run a jailed program in a transient systemd user scope capped at 50% of CPU and memory.
+  # Each run gets a fresh on-disk scratch dir for /tmp and ~ (see diskScratch) that is wiped on exit.
+  limited = name: drv: pkgs.writeShellScriptBin name ''
+    base="$HOME/.cache/jail-scratch"
+    mkdir -p "$base"
+    # reap dirs left behind by crashed/killed runs (owner pid no longer alive)
+    for d in "$base"/*/; do
+      [ -d "$d" ] || continue
+      pid=$(basename "$d"); pid=''${pid%%-*}
+      kill -0 "$pid" 2>/dev/null || { chmod -R u+w "$d" 2>/dev/null; rm -rf "$d"; }
+    done
+    JAIL_SCRATCH=$(${pkgs.coreutils}/bin/mktemp -d "$base/$$-XXXXXX")
+    export JAIL_SCRATCH
+    mkdir -p "$JAIL_SCRATCH/tmp" "$JAIL_SCRATCH/home"
+    cleanup() { chmod -R u+w "$JAIL_SCRATCH" 2>/dev/null; rm -rf "$JAIL_SCRATCH"; }
+    trap cleanup EXIT
+    trap 'exit 143' TERM HUP
+    trap 'exit 130' INT
+    cpus=$(${pkgs.coreutils}/bin/nproc)
+    ${pkgs.systemd}/bin/systemd-run --user --scope --quiet --collect \
+      -p CPUQuota=$((cpus * 50))% \
+      -p MemoryMax=50% \
+      -- ${drv}/bin/${name} "$@"
+  '';
+
+  jailedPi = limited "pi" (jail "pi" pkgs.pi-coding-agent agentPermissions);
+  jailedClaude = limited "claude" (jail "claude" pkgs.claude-code agentPermissions);
   claudeDesktopPkg = inputs.claude-desktop.packages.${pkgs.stdenv.hostPlatform.system}.default;
-  jailedClaudeDesktop = jail "claude-desktop"
-    claudeDesktopPkg
-    desktopPermissions;
+  jailedClaudeDesktop = limited "claude-desktop"
+    (jail "claude-desktop" claudeDesktopPkg desktopPermissions);
 in
 {
   imports = [
@@ -65,6 +103,9 @@ in
     startupNotify = true;
     settings.StartupWMClass = "com.anthropic.Claude";
   };
+
+  # Directory Claude Desktop is allowed to read/write (see desktopPermissions).
+  home.file.".claude-desktop/.keep".text = "";
 
   home.username = "amos";
   home.homeDirectory = "/home/amos";
