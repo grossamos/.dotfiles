@@ -294,6 +294,10 @@ end
 hl.bind(mainMod .. " + MINUS",         hl.dsp.workspace.toggle_special("magic"))
 hl.bind(mainMod .. " + SHIFT + MINUS", hl.dsp.window.move({ workspace = "special:magic" }))
 
+-- Claude Desktop overlay: toggle its special workspace, launching it if not running
+hl.bind(mainMod .. " + C", hl.dsp.exec_cmd(
+    "hyprctl clients | grep -q 'class: com.anthropic.Claude' && hyprctl dispatch 'hl.dsp.workspace.toggle_special(\"claude\")' || claude-desktop"))
+
 -- Scroll through existing workspaces with mainMod + scroll
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
 hl.bind(mainMod .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
@@ -358,6 +362,14 @@ hl.window_rule({
 --     no_anim = true,
 -- })
 -- overlayLayerRule:set_enabled(false)
+
+-- Claude Desktop lives in its own special workspace (overlay)
+hl.window_rule({
+    name  = "claude-desktop-overlay",
+    match = { class = "^com\\.anthropic\\.Claude$" },
+
+    workspace = "special:claude",
+})
 
 -- Hyprland-run windowrule
 hl.window_rule({
