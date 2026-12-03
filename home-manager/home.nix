@@ -1,4 +1,4 @@
-{ pkgs, config, jail-nix, hostname, ... }:
+{ pkgs, config, inputs, jail-nix, hostname, ... }:
 
 let
   jail = jail-nix.lib.init pkgs;
@@ -26,12 +26,24 @@ let
     (readwrite (noescape "~/.pi/"))
     (readwrite (noescape "~/.claude/"))
     (readwrite (noescape "~/.claude.json"))
-    (readonly (noescape "~/.config/nix/nix.conf"))
+    (set-env "NIX_CONFIG" "experimental-features = nix-command flakes")
     (add-pkg-deps agentPkgs)
+  ];
+
+  desktopPermissions = with jail.combinators; [
+    time-zone
+    network
+    gui
+    gpu
+    (readwrite (noescape "~/.config/Claude/"))
+    (readwrite (noescape "~/.cache/Claude/"))
   ];
 
   jailedPi = jail "pi" pkgs.pi-coding-agent agentPermissions;
   jailedClaude = jail "claude" pkgs.claude-code agentPermissions;
+  jailedClaudeDesktop = jail "claude-desktop"
+    inputs.claude-desktop.packages.${pkgs.stdenv.hostPlatform.system}.default
+    desktopPermissions;
 in
 {
   imports = [
@@ -64,6 +76,7 @@ in
     pkgs.unsloth-desktop
     jailedPi
     jailedClaude
+    jailedClaudeDesktop
 
     # hyprland deps
     pkgs.hyprlock

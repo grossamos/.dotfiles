@@ -8,6 +8,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     jail-nix.url = "sourcehut:~alexdavid/jail.nix";
+    claude-desktop.url = "github:poeck/claude-desktop-nix-flake";
   };
 
   outputs = inputs @ {
