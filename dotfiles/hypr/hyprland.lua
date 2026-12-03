@@ -276,7 +276,7 @@ hl.bind("SUPER + S", function()
     if not ws then return end
 
     hl.workspace_rule({
-        workspace = ws.special and tostring(ws.name) or "name:" .. tostring(ws.name),
+        workspace = ws.special and tostring(ws.name) or tostring(ws.id),
         layout = ws.tiled_layout == "monocle" and "dwindle" or "monocle",
     })
 end)

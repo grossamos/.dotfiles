@@ -41,8 +41,9 @@ let
 
   jailedPi = jail "pi" pkgs.pi-coding-agent agentPermissions;
   jailedClaude = jail "claude" pkgs.claude-code agentPermissions;
+  claudeDesktopPkg = inputs.claude-desktop.packages.${pkgs.stdenv.hostPlatform.system}.default;
   jailedClaudeDesktop = jail "claude-desktop"
-    inputs.claude-desktop.packages.${pkgs.stdenv.hostPlatform.system}.default
+    claudeDesktopPkg
     desktopPermissions;
 in
 {
@@ -52,6 +53,18 @@ in
     ./notes.nix
     ./vpn.nix
   ];
+
+  xdg.desktopEntries.claude-desktop = {
+    name = "Claude";
+    genericName = "AI Assistant";
+    comment = "Desktop application for Claude.ai";
+    exec = "${jailedClaudeDesktop}/bin/claude-desktop %U";
+    icon = "${claudeDesktopPkg}/share/icons/hicolor/256x256/apps/claude-desktop.png";
+    categories = [ "Utility" "Development" ];
+    mimeType = [ "x-scheme-handler/claude" ];
+    startupNotify = true;
+    settings.StartupWMClass = "com.anthropic.Claude";
+  };
 
   home.username = "amos";
   home.homeDirectory = "/home/amos";
