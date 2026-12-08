@@ -179,10 +179,11 @@ in
     };
     ".config/hypr/hyprland.lua".source = ../dotfiles/hypr/hyprland.lua;
     ".config/hypr/background.png".source =
-      if hostname == "mini" then ../images/background-pc.png else ../images/background.png;
+      if hostname == "mini" then ../images/background-pc.png else ../images/background.jpg;
     ".config/hypr/hyprpaper.conf".source = ../dotfiles/hypr/hyprpaper.conf;
     ".config/hypr/hyprlock.conf".source = ../dotfiles/hypr/hyprlock.conf;
     ".config/hypr/hypridle.conf".source = ../dotfiles/hypr/hypridle.conf;
+    ".config/ghostty/config".source = ../dotfiles/ghostty/config;
     ".config/quickshell" = {
       source = ../dotfiles/quickshell;
       recursive = true;

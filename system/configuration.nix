@@ -19,6 +19,16 @@
 
   # Enable networking
   networking.networkmanager.enable = true;
+  networking.networkmanager.dns = "systemd-resolved";
+
+  # Default to Quad9; route uni.lux (eduroam) lookups to the corporate DNS
+  # that uni.lux's DHCP hands out, since internal/uni-only hosts only
+  # resolve there.
+  networking.nameservers = [ "9.9.9.9" "149.112.112.112" ];
+  services.resolved = {
+    enable = true;
+    domains = [ "~uni.lux" ];
+  };
 
   # Set your time zone.
   time.timeZone = "Europe/Berlin";
