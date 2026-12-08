@@ -37,7 +37,7 @@ vim.pack.add({
 	"https://github.com/windwp/nvim-autopairs",
 	"https://github.com/windwp/nvim-ts-autotag",
 	"https://github.com/nvim-tree/nvim-web-devicons",
-	"https://github.com/nvim-telescope/telescope.nvim",
+	"https://github.com/dmtrKovalenko/fff.nvim",
 	"https://github.com/nvim-lua/plenary.nvim",
 	"https://github.com/richwomanbtc/overleaf.nvim",
 	"https://github.com/OXY2DEV/markview.nvim",
@@ -601,16 +601,9 @@ require("nvim-ts-autotag").setup()
 -- Markdown rendering (markview.nvim)
 require("markview").setup({})
 
--- Telescope
-local builtin = require('telescope.builtin')
-vim.keymap.set('n', '<leader>ff', builtin.find_files, { desc = 'Telescope find files' })
-vim.keymap.set('n', '<leader>fb', builtin.buffers, { desc = 'Telescope buffers' })
-vim.keymap.set('n', '<leader>fh', builtin.help_tags, { desc = 'Telescope help tags' })
-if caps.rg then
-	vim.keymap.set('n', '<leader>fg', builtin.live_grep, { desc = 'Telescope live grep' })
-else
-	vim.keymap.set('n', '<leader>fg', builtin.grep_string, { desc = 'Telescope grep' })
-end
+-- fff.nvim
+require('fff').setup()
+vim.keymap.set('n', '<leader>ff', function() require('fff').find_files() end, { desc = 'fff find files' })
 
 -- Terminal
 local terminal_buf = -1

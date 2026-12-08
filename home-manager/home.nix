@@ -113,6 +113,7 @@ in
 
   home.packages = [
     pkgs.neovim
+    pkgs.fff
     pkgs.pyrefly
     pkgs.nil
     pkgs.ranger
