@@ -37,7 +37,12 @@ vim.pack.add({
 	"https://github.com/windwp/nvim-autopairs",
 	"https://github.com/windwp/nvim-ts-autotag",
 	"https://github.com/nvim-tree/nvim-web-devicons",
-	"https://github.com/dmtrKovalenko/fff.nvim",
+	{
+		src = "https://github.com/dmtrKovalenko/fff.nvim",
+		build = function()
+			require("fff.download").download_or_build_binary()
+		end,
+	},
 	"https://github.com/nvim-lua/plenary.nvim",
 	"https://github.com/richwomanbtc/overleaf.nvim",
 	"https://github.com/OXY2DEV/markview.nvim",
