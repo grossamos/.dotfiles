@@ -6,7 +6,7 @@
 --                       texlive-latexmk nodejs
 --
 --   golang         -> gopls (mason installs it via `go install`; also runtime dep)
---   python3-pip    -> pyrefly (installed via `pip install pyrefly`; not in mason registry)
+--   pyrefly        -> Python LSP (not in mason registry; installed via home-manager, pkgs.pyrefly)
 --   gcc            -> nvim-treesitter parser compilation
 --   ripgrep        -> telescope live_grep
 --   git/curl/unzip -> vim.pack + mason downloads
