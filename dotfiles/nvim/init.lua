@@ -37,12 +37,7 @@ vim.pack.add({
 	"https://github.com/windwp/nvim-autopairs",
 	"https://github.com/windwp/nvim-ts-autotag",
 	"https://github.com/nvim-tree/nvim-web-devicons",
-	{
-		src = "https://github.com/dmtrKovalenko/fff.nvim",
-		build = function()
-			require("fff.download").download_or_build_binary()
-		end,
-	},
+	"https://github.com/dmtrKovalenko/fff.nvim",
 	"https://github.com/nvim-lua/plenary.nvim",
 	"https://github.com/richwomanbtc/overleaf.nvim",
 	"https://github.com/OXY2DEV/markview.nvim",
@@ -607,6 +602,14 @@ require("nvim-ts-autotag").setup()
 require("markview").setup({})
 
 -- fff.nvim
+do
+	local lib_glob = vim.fn.glob(
+		vim.fn.stdpath("data") .. "/site/pack/core/opt/fff.nvim/target/release/*fff_nvim.*"
+	)
+	if lib_glob == "" then
+		require("fff.download").download_or_build_binary()
+	end
+end
 require('fff').setup()
 vim.keymap.set('n', '<leader>ff', function() require('fff').find_files() end, { desc = 'fff find files' })
 

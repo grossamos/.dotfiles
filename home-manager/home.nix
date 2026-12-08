@@ -11,7 +11,6 @@ let
     pkgs.diffutils
     pkgs.python314
     pkgs.xh
-    pkgs.fff
     pkgs.pi-coding-agent
     pkgs.nix
     pkgs.gnused
@@ -113,7 +112,6 @@ in
 
   home.packages = [
     pkgs.neovim
-    pkgs.fff
     pkgs.pyrefly
     pkgs.nil
     pkgs.ranger
