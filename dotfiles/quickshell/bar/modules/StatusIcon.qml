@@ -38,6 +38,7 @@ Rectangle {
                 source: icon
                 colorization: 1.0
                 colorizationColor: root.labelColor
+                brightness: 1.0
             }
         }
 

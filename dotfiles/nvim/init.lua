@@ -21,7 +21,7 @@
 vim.pack.add({
 	"https://github.com/stevearc/oil.nvim",
 	"https://github.com/FabijanZulj/blame.nvim",
-	"https://github.com/catppuccin/nvim",
+	"https://github.com/ellisonleao/gruvbox.nvim",
 	"https://github.com/williamboman/mason.nvim",
 	"https://github.com/williamboman/mason-lspconfig.nvim",
 	"https://github.com/nvim-treesitter/nvim-treesitter",
@@ -114,12 +114,10 @@ vim.keymap.set('n', '<leader>ed', function()
 end)
 
 -- Color Theme
-require("catppuccin").setup({
-	integrations = {
-		treesitter = true,
-	},
+require("gruvbox").setup({
+	contrast = "hard",
 })
-vim.cmd.colorscheme("catppuccin")
+vim.cmd.colorscheme("gruvbox")
 
 -- Treesitter Configuration
 require("nvim-treesitter").setup({
@@ -552,7 +550,7 @@ vim.api.nvim_create_autocmd("ModeChanged", {
 })
 
 -- Mode highlight groups for statusline
-vim.api.nvim_set_hl(0, "StatusLineMode", { bg = "#89b4fa", fg = "#1e1e2e", bold = true })
+vim.api.nvim_set_hl(0, "StatusLineMode", { bg = "#83a598", fg = "#282828", bold = true })
 
 vim.opt.statusline = table.concat({
         "%#StatusLineMode#",         -- Mode highlight
