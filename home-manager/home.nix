@@ -127,6 +127,7 @@ in
     pkgs.syncthing
     pkgs.keepassxc
     pkgs.coder
+    pkgs.tree-sitter
     pkgs.libreoffice
     pkgs.unsloth-desktop
     jailedPi
