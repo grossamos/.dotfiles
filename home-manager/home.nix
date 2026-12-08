@@ -114,6 +114,7 @@ in
   home.packages = [
     pkgs.neovim
     pkgs.pyrefly
+    pkgs.nil
     pkgs.ranger
     pkgs.ripgrep
     pkgs.file

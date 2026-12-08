@@ -7,6 +7,7 @@
 --
 --   golang         -> gopls (mason installs it via `go install`; also runtime dep)
 --   pyrefly        -> Python LSP (not in mason registry; installed via home-manager, pkgs.pyrefly)
+--   nil            -> Nix LSP (not in mason registry; installed via home-manager, pkgs.nil)
 --   gcc            -> nvim-treesitter parser compilation
 --   ripgrep        -> telescope live_grep
 --   git/curl/unzip -> vim.pack + mason downloads
@@ -54,6 +55,7 @@ local caps = {
 	latexmk  = has("latexmk"),
 	rg       = has("rg"),
 	cc       = has("cc") or has("gcc") or has("clang"),
+	nil_lsp  = has("nil"),
 }
 
 vim.opt.number = true
@@ -383,7 +385,9 @@ vim.lsp.config.nil_lsp = {
     root_markers = { "flake.nix", ".git" },
     capabilities = capabilities,
 }
-vim.lsp.enable("nil_lsp")
+if caps.nil_lsp then
+	vim.lsp.enable("nil_lsp")
+end
 
 -- Go
 vim.lsp.config.gopls = {
