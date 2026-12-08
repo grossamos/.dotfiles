@@ -6,12 +6,12 @@
 --                       texlive-latexmk nodejs
 --
 --   golang         -> gopls (mason installs it via `go install`; also runtime dep)
---   python3-pip    -> basedpyright (installed via pip)
+--   python3-pip    -> pyrefly (installed via `pip install pyrefly`; not in mason registry)
 --   gcc            -> nvim-treesitter parser compilation
 --   ripgrep        -> telescope live_grep
 --   git/curl/unzip -> vim.pack + mason downloads
 --   texlive-latexmk-> texlab LaTeX build
---   nodejs         -> optional; no server here needs it (basedpyright bundles node),
+--   nodejs         -> optional; no server here needs it,
 --                     only required if you add node-based servers later
 --
 -- Secrets: export OVERLEAF_COOKIE in your shell rc, e.g.
@@ -170,7 +170,7 @@ require("mason-lspconfig").setup({
 		"rust_analyzer", -- Rust
 		"marksman",     -- Markdown
 		"texlab",       -- LaTeX
-		"basedpyright", -- Python
+		-- Python: pyrefly, installed via pip below (not in mason registry)
 		"gopls",        -- Go
 		"lua_ls",       -- Lua
 	},
@@ -368,22 +368,13 @@ vim.lsp.config.clangd = {
 vim.lsp.enable("clangd")
 
 -- Python
-vim.lsp.config.basedpyright = {
-    cmd = { "basedpyright-langserver", "--stdio" },
+vim.lsp.config.pyrefly = {
+    cmd = { "pyrefly", "lsp" },
     filetypes = { "python" },
     root_markers = { "pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", ".git" },
     capabilities = capabilities,
-    settings = {
-        python = {
-            analysis = {
-                autosearchpaths = true,
-                uselibrarycodefortypes = true,
-                diagnosticmode = "workspace",
-            },
-        },
-    },
 }
-vim.lsp.enable("basedpyright")
+vim.lsp.enable("pyrefly")
 
 -- Nix
 vim.lsp.config.nil_lsp = {
