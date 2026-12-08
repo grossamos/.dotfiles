@@ -37,7 +37,7 @@ vim.pack.add({
 	"https://github.com/windwp/nvim-autopairs",
 	"https://github.com/windwp/nvim-ts-autotag",
 	"https://github.com/nvim-tree/nvim-web-devicons",
-	"https://github.com/dmtrKovalenko/fff.nvim",
+	"https://github.com/dmtrKovalenko/fff",
 	"https://github.com/nvim-lua/plenary.nvim",
 	"https://github.com/richwomanbtc/overleaf.nvim",
 	"https://github.com/OXY2DEV/markview.nvim",
@@ -601,16 +601,19 @@ require("nvim-ts-autotag").setup()
 -- Markdown rendering (markview.nvim)
 require("markview").setup({})
 
--- fff.nvim
-do
-	local lib_glob = vim.fn.glob(
-		vim.fn.stdpath("data") .. "/site/pack/core/opt/fff.nvim/target/release/*fff_nvim.*"
-	)
-	if lib_glob == "" then
-		require("fff.download").download_or_build_binary()
-	end
-end
-require('fff').setup()
+-- fff
+vim.api.nvim_create_autocmd('PackChanged', {
+	callback = function(ev)
+		local name, kind = ev.data.spec.name, ev.data.kind
+		if name == 'fff' and (kind == 'install' or kind == 'update') then
+			if not ev.data.active then vim.cmd.packadd('fff') end
+			require('fff.download').download_or_build_binary()
+		end
+	end,
+})
+vim.g.fff = {
+	lazy_sync = true,
+}
 vim.keymap.set('n', '<leader>ff', function() require('fff').find_files() end, { desc = 'fff find files' })
 
 -- Terminal
