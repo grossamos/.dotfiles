@@ -2,7 +2,7 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
-{ config, pkgs, hostname, ... }:
+{ config, pkgs, hostname, inputs, ... }:
 
 {
   # Use the systemd-boot EFI boot loader.
@@ -103,9 +103,12 @@
 
   virtualisation.docker.enable = true;
 
-  nix.settings.experimental-features = [ 
-    "nix-command" "flakes" 
+  nix.settings.experimental-features = [
+    "nix-command" "flakes"
   ];
+
+  nix.registry.nixpkgs.flake = inputs.nixpkgs;   # makes `nixpkgs#foo` use your pinned input
+  nix.nixPath = [ "nixpkgs=${inputs.nixpkgs}" ]; # makes nix-shell -p / <nixpkgs> match too
 
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).

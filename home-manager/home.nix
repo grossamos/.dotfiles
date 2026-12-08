@@ -152,7 +152,9 @@ in
       set -e
       pushd ~/.dotfiles
       git add .
-      nix flake update
+      if [ "''${1:-}" != "--noupdate" ]; then
+        nix flake update
+      fi
       git diff -U0 '*.nix'
       sudo nixos-rebuild switch --flake .
       gen=$(nixos-rebuild list-generations | awk '$NF == "True" { print $1; exit }')
