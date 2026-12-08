@@ -602,18 +602,12 @@ require("nvim-ts-autotag").setup()
 require("markview").setup({})
 
 -- fff
-vim.api.nvim_create_autocmd('PackChanged', {
-	callback = function(ev)
-		local name, kind = ev.data.spec.name, ev.data.kind
-		if name == 'fff' and (kind == 'install' or kind == 'update') then
-			if not ev.data.active then vim.cmd.packadd('fff') end
-			require('fff.download').download_or_build_binary()
-		end
-	end,
-})
 vim.g.fff = {
 	lazy_sync = true,
 }
+if vim.fn.glob(vim.fn.stdpath("data") .. "/site/pack/core/opt/fff/target/release/*fff_nvim.*") == "" then
+	require("fff.download").download_or_build_binary()
+end
 vim.keymap.set('n', '<leader>ff', function() require('fff').find_files() end, { desc = 'fff find files' })
 
 -- Terminal
