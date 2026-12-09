@@ -609,6 +609,7 @@ if vim.fn.glob(vim.fn.stdpath("data") .. "/site/pack/core/opt/fff/target/release
 	require("fff.download").download_or_build_binary()
 end
 vim.keymap.set('n', '<leader>ff', function() require('fff').find_files() end, { desc = 'fff find files' })
+vim.keymap.set('n', '<leader>fg', function() require('fff').live_grep() end, { desc = 'fff live grep' })
 
 -- Terminal
 local terminal_buf = -1
