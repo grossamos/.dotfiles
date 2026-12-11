@@ -644,7 +644,11 @@ vim.api.nvim_create_autocmd("FileType", {
 require('guess-indent').setup {}
 
 -- Claude Code
-require('claudecode').setup()
+-- Uses the unsandboxed `claude` binary: the jailed one strips the env vars
+-- claudecode.nvim needs to connect `claude` back to Neovim's IDE integration.
+require('claudecode').setup({
+	terminal_cmd = "claude-unsandboxed",
+})
 vim.keymap.set("n", "<leader>ac", "<cmd>ClaudeCode<cr>", { desc = "Toggle Claude" })
 vim.keymap.set("n", "<leader>af", "<cmd>ClaudeCodeFocus<cr>", { desc = "Focus Claude" })
 vim.keymap.set("n", "<leader>ar", "<cmd>ClaudeCode --resume<cr>", { desc = "Resume Claude" })

@@ -79,6 +79,11 @@ let
 
   jailedPi = limited "pi" (jail "pi" pkgs.pi-coding-agent agentPermissions);
   jailedClaude = limited "claude" (jail "claude" pkgs.claude-code agentPermissions);
+  # Unsandboxed claude, for claudecode.nvim: the jail strips the env vars it
+  # uses to connect `claude` back to Neovim's IDE integration (port, etc).
+  claudeUnsandboxed = pkgs.writeShellScriptBin "claude-unsandboxed" ''
+    exec ${pkgs.claude-code}/bin/claude "$@"
+  '';
   claudeDesktopPkg = inputs.claude-desktop.packages.${pkgs.stdenv.hostPlatform.system}.default;
   jailedClaudeDesktop = limited "claude-desktop"
     (jail "claude-desktop" claudeDesktopPkg desktopPermissions);
@@ -133,6 +138,7 @@ in
     jailedPi
     jailedClaude
     jailedClaudeDesktop
+    claudeUnsandboxed
 
     # hyprland deps
     pkgs.hyprlock
