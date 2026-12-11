@@ -654,6 +654,6 @@ vim.keymap.set("n", "<leader>\\a", "<cmd>ClaudeCodeDiffAccept<cr>", { desc = "Ac
 vim.keymap.set("n", "<leader>\\d", "<cmd>ClaudeCodeDiffDeny<cr>", { desc = "Deny diff" })
 
 -- One-key switching between Claude and the previous window
-vim.keymap.set("t", "<C-,>", [[<C-\><C-n><C-w>p]], { desc = "Terminal -> previous window" })
-vim.keymap.set({ "n", "x" }, "<C-,>", "<cmd>ClaudeCodeFocus<cr>", { desc = "Focus Claude" })
+vim.keymap.set("t", "<C-g>", [[<C-\><C-n><C-w>p]], { desc = "Terminal -> previous window" })
+vim.keymap.set({ "n", "x" }, "<C-g>", "<cmd>ClaudeCodeFocus<cr>", { desc = "Focus Claude" })
 
