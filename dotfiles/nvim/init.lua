@@ -653,3 +653,7 @@ vim.keymap.set("v", "<leader>as", "<cmd>ClaudeCodeSend<cr>", { desc = "Send to C
 vim.keymap.set("n", "<leader>aa", "<cmd>ClaudeCodeDiffAccept<cr>", { desc = "Accept diff" })
 vim.keymap.set("n", "<leader>ad", "<cmd>ClaudeCodeDiffDeny<cr>", { desc = "Deny diff" })
 
+-- One-key switching between Claude and the previous window
+vim.keymap.set("t", "<M-,>", [[<C-\><C-n><C-w>p]], { desc = "Terminal -> previous window" })
+vim.keymap.set({ "n", "x" }, "<M-,>", "<cmd>ClaudeCodeFocus<cr>", { desc = "Focus Claude" })
+
