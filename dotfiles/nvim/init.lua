@@ -613,6 +613,24 @@ end
 vim.keymap.set('n', '<leader>ff', function() require('fff').find_files() end, { desc = 'fff find files' })
 vim.keymap.set('n', '<leader>fg', function() require('fff').live_grep() end, { desc = 'fff live grep' })
 
+-- Close leftover empty [No Name] buffers once a real file is opened
+vim.api.nvim_create_autocmd("BufReadPost", {
+	callback = function(ev)
+		for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+			if buf ~= ev.buf
+				and vim.api.nvim_buf_is_loaded(buf)
+				and vim.bo[buf].buftype == ""
+				and vim.api.nvim_buf_get_name(buf) == ""
+				and not vim.bo[buf].modified
+				and vim.api.nvim_buf_line_count(buf) <= 1
+				and #vim.api.nvim_buf_get_lines(buf, 0, -1, false)[1] == 0
+			then
+				vim.api.nvim_buf_delete(buf, {})
+			end
+		end
+	end,
+})
+
 -- Blame
   require('blame').setup {}
 
