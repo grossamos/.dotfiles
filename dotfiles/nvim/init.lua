@@ -643,8 +643,8 @@ require('guess-indent').setup {}
 
 -- Claude Code
 require('claudecode').setup()
-vim.keymap.set("n", "<leader>\\", "<cmd>ClaudeCode<cr>", { desc = "Toggle Claude" })
-vim.keymap.set("n", "<leader>\\f", "<cmd>ClaudeCodeFocus<cr>", { desc = "Focus Claude" })
+vim.keymap.set("n", "<leader>\\", "<cmd>ClaudeCodeFocus<cr>", { desc = "Focus Claude" })
+vim.keymap.set("n", "<leader>\\c", "<cmd>ClaudeCode<cr>", { desc = "Toggle Claude" })
 vim.keymap.set("n", "<leader>\\r", "<cmd>ClaudeCode --resume<cr>", { desc = "Resume Claude" })
 vim.keymap.set("n", "<leader>\\C", "<cmd>ClaudeCode --continue<cr>", { desc = "Continue Claude" })
 vim.keymap.set("n", "<leader>\\m", "<cmd>ClaudeCodeSelectModel<cr>", { desc = "Select Claude model" })
@@ -654,6 +654,13 @@ vim.keymap.set("n", "<leader>\\a", "<cmd>ClaudeCodeDiffAccept<cr>", { desc = "Ac
 vim.keymap.set("n", "<leader>\\d", "<cmd>ClaudeCodeDiffDeny<cr>", { desc = "Deny diff" })
 
 -- One-key switching between Claude and the previous window
-vim.keymap.set("t", "<C-g>", [[<C-\><C-n><C-w>p]], { desc = "Terminal -> previous window" })
-vim.keymap.set({ "n", "x" }, "<C-g>", "<cmd>ClaudeCodeFocus<cr>", { desc = "Focus Claude" })
+-- Esc leaves the Claude terminal window (one-way; <leader>\ goes back in)
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = "claudecode",
+	callback = function(ev)
+		vim.schedule(function()
+			vim.keymap.set("t", "<Esc>", [[<C-\><C-n><C-w>p]], { buffer = ev.buf, desc = "Leave Claude terminal" })
+		end)
+	end,
+})
 
