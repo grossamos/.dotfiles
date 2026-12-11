@@ -642,9 +642,7 @@ vim.api.nvim_create_autocmd("FileType", {
 require('guess-indent').setup {}
 
 -- Claude Code
-require('claudecode').setup({
-	terminal_cmd = "claude-unsandboxed",
-})
+require('claudecode').setup()
 vim.keymap.set("n", "<leader>\\", "<cmd>ClaudeCodeFocus<cr>", { desc = "Focus Claude" })
 vim.keymap.set("n", "<leader>\\f", "<cmd>ClaudeCodeFocus<cr>", { desc = "Focus Claude" })
 vim.keymap.set("n", "<leader>\\c", "<cmd>ClaudeCode<cr>", { desc = "Toggle Claude" })
