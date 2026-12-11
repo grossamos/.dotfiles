@@ -642,7 +642,15 @@ vim.api.nvim_create_autocmd("FileType", {
 require('guess-indent').setup {}
 
 -- Claude Code
-require('claudecode').setup()
+require('claudecode').setup({
+	-- Try to stop the Claude split from expanding to fill the screen when a
+	-- sibling window closes (untested fix for coder/claudecode.nvim#81).
+	terminal = {
+		snacks_win_opts = {
+			wo = { winfixwidth = true },
+		},
+	},
+})
 vim.keymap.set("n", "<leader>\\", "<cmd>ClaudeCode<cr>", { desc = "Toggle Claude" })
 vim.keymap.set("n", "<leader>\\f", "<cmd>ClaudeCodeFocus<cr>", { desc = "Focus Claude" })
 vim.keymap.set("n", "<leader>\\r", "<cmd>ClaudeCode --resume<cr>", { desc = "Resume Claude" })
@@ -652,6 +660,8 @@ vim.keymap.set("n", "<leader>\\b", "<cmd>ClaudeCodeAdd %<cr>", { desc = "Add cur
 vim.keymap.set("v", "<leader>\\s", "<cmd>ClaudeCodeSend<cr>", { desc = "Send to Claude" })
 vim.keymap.set("n", "<leader>\\a", "<cmd>ClaudeCodeDiffAccept<cr>", { desc = "Accept diff" })
 vim.keymap.set("n", "<leader>\\d", "<cmd>ClaudeCodeDiffDeny<cr>", { desc = "Deny diff" })
+-- Workaround for garbled rendering after toggling Claude's window off/on (claudecode.nvim#298)
+vim.keymap.set("n", "<leader>\\R", "<cmd>redraw!<cr>", { desc = "Force redraw" })
 
 -- One-key switching between Claude and the previous window
 vim.keymap.set("t", "<C-g>", [[<C-\><C-n><C-w>p]], { desc = "Terminal -> previous window" })
