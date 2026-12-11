@@ -646,6 +646,7 @@ require('claudecode').setup({
 	terminal_cmd = "claude-unsandboxed",
 })
 vim.keymap.set("n", "<leader>\\", "<cmd>ClaudeCodeFocus<cr>", { desc = "Focus Claude" })
+vim.keymap.set("n", "<leader>\\f", "<cmd>ClaudeCodeFocus<cr>", { desc = "Focus Claude" })
 vim.keymap.set("n", "<leader>\\c", "<cmd>ClaudeCode<cr>", { desc = "Toggle Claude" })
 vim.keymap.set("n", "<leader>\\r", "<cmd>ClaudeCode --resume<cr>", { desc = "Resume Claude" })
 vim.keymap.set("n", "<leader>\\C", "<cmd>ClaudeCode --continue<cr>", { desc = "Continue Claude" })
