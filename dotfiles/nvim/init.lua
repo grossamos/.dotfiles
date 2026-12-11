@@ -613,31 +613,7 @@ end
 vim.keymap.set('n', '<leader>ff', function() require('fff').find_files() end, { desc = 'fff find files' })
 vim.keymap.set('n', '<leader>fg', function() require('fff').live_grep() end, { desc = 'fff live grep' })
 
--- Terminal
-local terminal_buf = -1
-local terminal_win = -1
-
-vim.keymap.set("n", "<leader>\\", function()
-    if vim.api.nvim_win_is_valid(terminal_win) then
-        vim.api.nvim_win_hide(terminal_win)
-    else
-        if vim.api.nvim_buf_is_valid(terminal_buf) then
-            -- Reopen existing terminal buffer in a split
-            vim.cmd("botright vsplit")
-            vim.api.nvim_win_set_buf(0, terminal_buf)
-            terminal_win = vim.api.nvim_get_current_win()
-        else
-            -- Create a new terminal
-            vim.cmd("botright vsplit | terminal")
-            terminal_buf = vim.api.nvim_get_current_buf()
-            terminal_win = vim.api.nvim_get_current_win()
-        end
-        vim.cmd("vertical resize 60")
-        vim.cmd("startinsert")
-    end
-end, { desc = "Toggle terminal" })
-
-vim.keymap.set("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
+vim.keymap.set("t", "<Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
 
 -- Blame
   require('blame').setup {}
