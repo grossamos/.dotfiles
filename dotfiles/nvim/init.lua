@@ -613,8 +613,6 @@ end
 vim.keymap.set('n', '<leader>ff', function() require('fff').find_files() end, { desc = 'fff find files' })
 vim.keymap.set('n', '<leader>fg', function() require('fff').live_grep() end, { desc = 'fff live grep' })
 
-vim.keymap.set("t", "<Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
-
 -- Blame
   require('blame').setup {}
 
@@ -644,11 +642,7 @@ vim.api.nvim_create_autocmd("FileType", {
 require('guess-indent').setup {}
 
 -- Claude Code
--- Uses the unsandboxed `claude` binary: the jailed one strips the env vars
--- claudecode.nvim needs to connect `claude` back to Neovim's IDE integration.
-require('claudecode').setup({
-	terminal_cmd = "claude-unsandboxed",
-})
+require('claudecode').setup()
 vim.keymap.set("n", "<leader>ac", "<cmd>ClaudeCode<cr>", { desc = "Toggle Claude" })
 vim.keymap.set("n", "<leader>af", "<cmd>ClaudeCodeFocus<cr>", { desc = "Focus Claude" })
 vim.keymap.set("n", "<leader>ar", "<cmd>ClaudeCode --resume<cr>", { desc = "Resume Claude" })

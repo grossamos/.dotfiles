@@ -38,6 +38,12 @@ let
     (readwrite (noescape "~/.claude.json"))
     (set-env "NIX_CONFIG" "experimental-features = nix-command flakes")
     (add-pkg-deps agentPkgs)
+    # claudecode.nvim sets these on the `claude` it spawns, to connect it
+    # back to Neovim's IDE integration server; the jail's base permission
+    # clears the environment, so forward them through if present.
+    (try-fwd-env "CLAUDE_CODE_SSE_PORT")
+    (try-fwd-env "ENABLE_IDE_INTEGRATION")
+    (try-fwd-env "FORCE_CODE_TERMINAL")
   ];
 
   desktopPermissions = with jail.combinators; [
