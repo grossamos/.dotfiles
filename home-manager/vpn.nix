@@ -60,10 +60,12 @@ let
       pkgs.coreutils
       pkgs.xdg-utils
       pkgs.xhost
+      pkgs.iproute2
+      pkgs.gawk
     ];
 
     text = ''
-      # sudo and resolvconf live outside the pinned PATH on NixOS.
+      # sudo and resolvectl live outside the pinned PATH on NixOS.
       export PATH="$PATH:/run/wrappers/bin:/run/current-system/sw/bin"
 
       name=cisco-vpn
@@ -92,7 +94,7 @@ let
         [ -z "''${opener:-}" ] || kill "$opener" 2>/dev/null || true
         rm -rf "$browserdir"
         xhost -SI:localuser:root >/dev/null 2>&1 || true
-        sudo resolvconf -d "$name" >/dev/null 2>&1 || true
+        # The DNS settings were attached to the tunnel link, which dies with the container.
         echo "Networking restored."
       }
 
@@ -171,9 +173,21 @@ let
       done
       echo
 
-      # The client rewrites resolv.conf inside the container; hand it to the host resolver.
-      docker exec "$name" cat /etc/resolv.conf | sudo resolvconf -a "$name" || \
-        echo "warning: could not apply VPN DNS to the host" >&2
+      # The client rewrites resolv.conf inside the container; hand its DNS servers
+      # and search domains to systemd-resolved, attached to the tunnel link so they
+      # vanish with the tunnel. (The resolvconf shim insists on a real interface.)
+      tun=$(ip -br link | awk '$1 ~ /^(cscotun|tun)/ { print $1; exit }')
+      resolv=$(docker exec "$name" cat /etc/resolv.conf)
+      servers=$(echo "$resolv" | awk '$1 == "nameserver" { print $2 }')
+      domains=$(echo "$resolv" | awk '$1 == "search" || $1 == "domain" { for (i = 2; i <= NF; i++) print $i }' | sort -u)
+      if [ -n "$tun" ] && [ -n "$servers" ]; then
+        # shellcheck disable=SC2086
+        { sudo resolvectl dns "$tun" $servers &&
+          sudo resolvectl domain "$tun" $domains; } ||
+          echo "warning: could not apply VPN DNS to the host" >&2
+      else
+        echo "warning: no tunnel interface or DNS servers found; VPN DNS not applied" >&2
+      fi
 
       echo "VPN up. Press Ctrl-C to disconnect and restore normal networking."
       while docker inspect -f '{{.State.Running}}' "$name" 2>/dev/null | grep -q true; do
