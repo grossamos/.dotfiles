@@ -42,8 +42,6 @@ vim.pack.add({
 	"https://github.com/richwomanbtc/overleaf.nvim",
 	"https://github.com/OXY2DEV/markview.nvim",
 	"https://github.com/NMAC427/guess-indent.nvim",
-	"https://github.com/folke/snacks.nvim",
-	"https://github.com/coder/claudecode.nvim",
 })
 
 -- General Settings
@@ -658,54 +656,4 @@ vim.api.nvim_create_autocmd("FileType", {
 -- end, {})
 
 require('guess-indent').setup {}
-
--- Claude Code
-require('claudecode').setup({
-	terminal_cmd = "claude-unsandboxed",
-	-- Try to stop the Claude split from expanding to fill the screen when a
-	-- sibling window closes (untested fix for coder/claudecode.nvim#81).
-	terminal = {
-		snacks_win_opts = {
-			wo = { winfixwidth = true },
-		},
-	},
-})
-vim.keymap.set("n", "<leader>\\", "<cmd>ClaudeCode<cr>", { desc = "Toggle Claude" })
-vim.keymap.set("n", "<leader>\\f", "<cmd>ClaudeCodeFocus<cr>", { desc = "Focus Claude" })
-vim.keymap.set("n", "<leader>\\r", "<cmd>ClaudeCode --resume<cr>", { desc = "Resume Claude" })
-vim.keymap.set("n", "<leader>\\C", "<cmd>ClaudeCode --continue<cr>", { desc = "Continue Claude" })
-vim.keymap.set("n", "<leader>\\m", "<cmd>ClaudeCodeSelectModel<cr>", { desc = "Select Claude model" })
-vim.keymap.set("n", "<leader>\\b", "<cmd>ClaudeCodeAdd %<cr>", { desc = "Add current buffer" })
-vim.keymap.set("v", "<leader>\\s", "<cmd>ClaudeCodeSend<cr>", { desc = "Send to Claude" })
-vim.keymap.set("n", "<leader>\\a", "<cmd>ClaudeCodeDiffAccept<cr>", { desc = "Accept diff" })
-vim.keymap.set("n", "<leader>\\d", "<cmd>ClaudeCodeDiffDeny<cr>", { desc = "Deny diff" })
--- Workaround for garbled rendering after toggling Claude's window off/on (claudecode.nvim#298).
--- :redraw! only repaints Neovim's own screen; it can't fix stale content inside
--- the terminal buffer itself. Nudging the window size forces a resize signal
--- into the pty, which makes Claude's TUI repaint, the same way sending a message does.
-vim.keymap.set("n", "<leader>\\R", function()
-	local win = vim.api.nvim_get_current_win()
-	local width = vim.api.nvim_win_get_width(win)
-	vim.api.nvim_win_set_width(win, width - 1)
-	vim.schedule(function()
-		vim.api.nvim_win_set_width(win, width)
-	end)
-end, { desc = "Force Claude terminal to repaint" })
-
--- One-key switching between Claude and the previous window
-vim.keymap.set("t", "<C-g>", [[<C-\><C-n><C-w>p]], { desc = "Terminal -> previous window" })
-vim.keymap.set({ "n", "x" }, "<C-g>", "<cmd>ClaudeCodeFocus<cr>", { desc = "Focus Claude" })
-
--- Esc just drops the Claude terminal into normal mode (doesn't switch windows)
-vim.api.nvim_create_autocmd("FileType", {
-	pattern = "claudecode",
-	callback = function(ev)
-		vim.schedule(function()
-			vim.keymap.set("t", "<Esc>", [[<C-\><C-n>]], { buffer = ev.buf, desc = "Normal mode in Claude terminal" })
-		end)
-		-- Once in normal mode in Claude's own buffer, <C-g> should leave to the
-		-- previous window, not re-run Focus (which toggles the window closed).
-		vim.keymap.set("n", "<C-g>", "<C-w>p", { buffer = ev.buf, desc = "Leave Claude window" })
-	end,
-})
 
