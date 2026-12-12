@@ -124,7 +124,6 @@ in
     pkgs.ripgrep
     pkgs.file
     pkgs.tmux
-    pkgs.herdr-desktop
     pkgs.herdr-core
     pkgs.librewolf
     pkgs.teams-for-linux
@@ -155,6 +154,7 @@ in
     pkgs.hyprlauncher
     pkgs.grim
     pkgs.slurp
+    pkgs.wl-clipboard
     pkgs.brightnessctl
     pkgs.playerctl
 

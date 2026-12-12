@@ -320,7 +320,7 @@ hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = tr
 hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = true })
 
-hl.bind("Print",  hl.dsp.exec_cmd("grim -g \"$(slurp)\""))
+hl.bind("Print",  hl.dsp.exec_cmd("sh -c 'f=\"$HOME/Pictures/$(date +%Y%m%d_%H%M%S)_grim.png\"; mkdir -p \"$HOME/Pictures\"; g=$(slurp) || exit 0; grim -g \"$g\" - | tee \"$f\" | wl-copy --type image/png'"))
 
 
 --------------------------------
