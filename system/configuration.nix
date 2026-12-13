@@ -107,6 +107,13 @@
     "nix-command" "flakes"
   ];
 
+  # Weekly garbage collection: delete generations older than 7 days
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 7d";
+  };
+
   nix.registry.nixpkgs.flake = inputs.nixpkgs;   # makes `nixpkgs#foo` use your pinned input
   nix.nixPath = [ "nixpkgs=${inputs.nixpkgs}" ]; # makes nix-shell -p / <nixpkgs> match too
 
