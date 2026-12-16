@@ -124,6 +124,7 @@ in
     pkgs.ripgrep
     pkgs.file
     pkgs.tmux
+    pkgs.gh
     pkgs.herdr-core
     pkgs.librewolf
     pkgs.teams-for-linux
